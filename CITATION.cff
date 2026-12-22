@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "sc-psc: Plant-State Checker"
+abstract: "Rule-based, explainable checker that reads PLC registers over Modbus (read-only), saves a known-good baseline and reports drift, missing and new registers."
+type: software
+authors:
+  - family-names: Abdi
+    given-names: Abdiaziz
+    affiliation: Sentricore Limited
+version: 0.1.1
+date-released: 2026-12-22
+license: Apache-2.0
+keywords: [Modbus, PLC, OT security, ICS, integrity monitoring]

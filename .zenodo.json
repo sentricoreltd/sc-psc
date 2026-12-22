@@ -1,0 +1,20 @@
+{
+  "title": "sc-psc: Plant-State Checker",
+  "upload_type": "software",
+  "description": "Rule-based, explainable checker that reads PLC registers over Modbus (read-only), saves a known-good baseline and reports drift, missing and new registers.",
+  "creators": [
+    {
+      "name": "Abdi, Abdiaziz",
+      "affiliation": "Sentricore Limited"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Modbus",
+    "PLC",
+    "OT security",
+    "ICS",
+    "integrity monitoring"
+  ],
+  "access_right": "open"
+}

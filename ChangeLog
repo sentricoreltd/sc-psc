@@ -1,0 +1,12 @@
+--- version 0.1.1
+
+* check: each finding now carries "ts" (the snapshot time), so that
+  sc-oec can place drift findings in a timeline.
+
+--- version 0.1.0
+
+* first release. Commands: read (read-only Modbus TCP snapshot of coils
+  and holding registers), baseline (make a baseline from a known-good
+  snapshot), check (rules PSC-DRIFT, PSC-MISSING, PSC-NEW with per
+  register tolerance; JSON and readable output; exit status 1 on drift).
+  Tests with a fake PLC.

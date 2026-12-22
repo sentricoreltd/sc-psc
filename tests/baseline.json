@@ -1,0 +1,9 @@
+{
+  "plc": "pumphouse-plc",
+  "registers": {
+    "hr:0":   {"value": 1,   "tol": 0, "name": "pump 1 mode (1 = auto)"},
+    "hr:1":   {"value": 450, "tol": 0, "name": "tank high level limit (cm)"},
+    "hr:2":   {"value": 120, "tol": 5, "name": "chlorine dose setpoint"},
+    "coil:0": {"value": 1,   "tol": 0, "name": "low-level trip enabled"}
+  }
+}

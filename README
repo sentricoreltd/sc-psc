@@ -1,0 +1,80 @@
+sc-psc 0.1.1 - Plant-State Checker
+
+Introduction
+------------
+sc-psc checks that a PLC still holds the values it should. It compares a
+snapshot of PLC registers with a saved known-good baseline and reports,
+in plain language, what has drifted:
+
+  PSC-DRIFT    (high)    a register differs from the baseline by more
+                         than its allowed tolerance
+  PSC-MISSING  (medium)  a baseline register is not in the snapshot
+  PSC-NEW      (low)     a snapshot register is not in the baseline (note)
+
+Each finding says what happened, why it matters and what to check first,
+as a JSON line, a readable line, or both. sc-psc is rule-based: a value
+either matches the baseline within its tolerance or it does not.
+
+sc-psc can also take the snapshot itself with a small Modbus TCP reader.
+The reader only uses read functions (1 read coils, 3 read holding
+registers) and refuses anything else, so it cannot change the PLC.
+
+Status
+------
+0.1.1 is tested with sample data on a workstation, using a simulated
+PLC inside the test suite. It has not yet been run against a live PLC
+or deployed on the testbed.
+
+Availability and licence
+------------------------
+sc-psc is distributed under the Apache
+License, Version 2.0 (see the file COPYING).
+
+Installation
+------------
+sc-psc needs Python 3.8 or newer and nothing else (standard library only).
+
+  install -m 0755 sc-psc /usr/local/bin/sc-psc
+
+To run the tests (they use a fake PLC on 127.0.0.1, no real device):
+
+  cd sc-psc && python3 -m unittest discover -s tests -v
+
+Usage
+-----
+  sc-psc read --host HOST [--port 502] [--unit 1] [--hr START:COUNT]...
+              [--coils START:COUNT]... [--name NAME] [-o SNAPSHOT]
+  sc-psc baseline SNAPSHOT [--tol N] [-o BASELINE]
+  sc-psc check -b BASELINE SNAPSHOT [--format both|json|text]
+  sc-psc --version | --help
+
+Typical use:
+
+  1. When the plant is known to be good, take a snapshot and make the
+     baseline:
+       sc-psc read --host PLC_ADDRESS --name pumphouse-plc \
+           --hr 0:10 --coils 0:8 -o good.json
+       sc-psc baseline good.json -o baseline.json
+  2. Edit baseline.json: give each register a name and a tolerance
+     ("tol"), and remove registers that change in normal running
+     (for example, live levels).
+  3. Check on a schedule (for example, from cron every 15 minutes):
+       sc-psc read --host PLC_ADDRESS --name pumphouse-plc \
+           --hr 0:10 --coils 0:8 | sc-psc check -b baseline.json -
+
+File formats (JSON). Register keys are "hr:N" (holding register N) and
+"coil:N" (coil N), counted from 0.
+
+  snapshot:  {"plc": NAME, "taken": EPOCH, "registers": {"hr:1": 450}}
+  baseline:  {"plc": NAME, "registers":
+               {"hr:1": {"value": 450, "tol": 0, "name": "tank high limit"}}}
+
+A baseline register may also set "severity" for its drift finding.
+
+Exit status of check: 0 no drift (PSC-NEW notes allowed), 1 drift or
+missing registers, 2 error.
+
+Citing sc-psc
+-------------
+If you use sc-psc in research, please cite it (see CITATION.cff, or
+"Cite this repository" on GitHub). Each release has its own DOI.
