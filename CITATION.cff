@@ -9,5 +9,6 @@ authors:
     affiliation: Sentricore Limited
 version: 0.1.1
 date-released: 2026-12-22
+doi: 10.5281/zenodo.25521591
 license: Apache-2.0
 keywords: [Modbus, PLC, OT security, ICS, integrity monitoring]
